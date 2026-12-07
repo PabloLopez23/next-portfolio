@@ -6,12 +6,14 @@ import {
   Download,
   ExternalLink,
   GitFork,
+  GraduationCap,
   Mail,
   MapPin,
   Send,
   ShieldCheck,
 } from "lucide-react";
 import {
+  certifications,
   education,
   experience,
   focusAreas,
@@ -64,13 +66,13 @@ export default function Home() {
   return (
     <main className="min-h-dvh bg-[#18191b] text-[#f4f1ea]">
       <aside className="site-sidebar">
-        <a className="brand-mark" href="#home" aria-label="Pablo Lopez home">
+        <a className="brand-mark" href="#home" aria-label={`Inicio de ${profile.name}`}>
           PL
         </a>
 
         <span className="language-pill">
           <Code2 size={17} aria-hidden="true" />
-          Full Stack
+          Datos e IA
         </span>
 
         <nav aria-label="Navegación principal">
@@ -86,7 +88,7 @@ export default function Home() {
           })}
         </nav>
 
-        <p className="sidebar-footer">© 2026 Pablo Lopez</p>
+        <p className="sidebar-footer">© 2026 {profile.name}</p>
       </aside>
 
       <div className="social-rail" aria-label="Redes y contacto">
@@ -96,7 +98,7 @@ export default function Home() {
         <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Perfil de LinkedIn">
           <BriefcaseBusiness size={20} />
         </a>
-        <a href={`mailto:${profile.email}`} aria-label="Correo de Pablo Lopez">
+        <a href={`mailto:${profile.email}`} aria-label={`Correo de ${profile.name}`}>
           <Mail size={20} />
         </a>
       </div>
@@ -105,7 +107,7 @@ export default function Home() {
         <section id="home" className="hero-section">
           <div className="hero-copy">
             <div className="status-row">
-              <span>Disponible para oportunidades en desarrollo</span>
+              <span>Disponible para trabajo remoto</span>
               <span className="location-chip">
                 <MapPin size={15} />
                 {profile.location}
@@ -133,7 +135,7 @@ export default function Home() {
             <div className="portrait-wrap">
               <Image
                 src="/profile.avif"
-                alt="Retrato de Pablo Lopez"
+                alt={`Retrato de ${profile.name}`}
                 width={420}
                 height={420}
                 priority
@@ -164,8 +166,8 @@ export default function Home() {
         <section id="experience" className="content-section">
           <SectionHeading
             kicker="Experiencia"
-            title="Productos, equipos y aprendizajes que formaron mi perfil"
-            description="Experiencia en frontend, backend, trabajo remoto, automatización e integración de inteligencia artificial."
+            title="Experiencia profesional"
+            description="Etiquetado de datos, evaluación de IA, desarrollo de software y docencia."
           />
 
           <div className="experience-list">
@@ -191,6 +193,13 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <p className="previous-experience">
+            Antes de dedicarme a la tecnología trabajé en ventas y atención al cliente,
+            y fui gerente regional en Telecom Personal Argentina.{" "}
+            <a href={`${profile.linkedin}details/experience/`} target="_blank" rel="noreferrer">
+              Ver trayectoria completa en LinkedIn
+            </a>
+          </p>
         </section>
 
         <section id="projects" className="content-section">
@@ -245,12 +254,13 @@ export default function Home() {
         <section className="content-section">
           <SectionHeading
             kicker="Formación"
-            title="Base Full Stack y aprendizaje continuo"
-            description="Desarrollo web como especialidad, complementado con IA, automatización, inglés y fundamentos de ciberseguridad."
+            title="Estudios y certificaciones"
+            description="Formación en desarrollo de software, agentes de IA y seguridad informática."
           />
 
           <div className="education-focus-grid">
             <div className="education-list">
+              <h3>Educación</h3>
               {education.map((item) => {
                 const Icon = item.icon;
 
@@ -265,8 +275,33 @@ export default function Home() {
                   </a>
                 );
               })}
+              <article className="education-card">
+                <GraduationCap size={23} aria-hidden="true" />
+                <div>
+                  <p>Universidad Tecnológica Nacional · 2002 – 2004</p>
+                  <h3>Materias iniciales de Ingeniería en Sistemas de Información</h3>
+                  <p>Análisis Matemático, Álgebra y Dibujo Técnico.</p>
+                </div>
+              </article>
+              <p>Inglés · Competencia básica profesional</p>
             </div>
 
+            <div className="education-list">
+              <h3>Certificaciones destacadas</h3>
+              {certifications.map((item) => (
+                <a className="education-card" key={item.link} href={item.link} target="_blank" rel="noreferrer">
+                  <ShieldCheck size={23} aria-hidden="true" />
+                  <div>
+                    <p>{item.issuer} · {item.date}</p>
+                    <h3>{item.title}</h3>
+                  </div>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              ))}
+              <a className="profile-detail-link" href={`${profile.linkedin}details/certifications/`} target="_blank" rel="noreferrer">
+                Ver todas las certificaciones en LinkedIn
+              </a>
+            </div>
             <div className="focus-panel">
               <h3>Enfoque actual</h3>
               <ul className="tag-list">
@@ -281,10 +316,10 @@ export default function Home() {
         <section id="contact" className="contact-section">
           <div>
             <p>Contacto</p>
-            <h2>Construyamos productos web útiles y escalables.</h2>
+            <h2>Hablemos de tu proyecto o vacante</h2>
             <span>
-              Estoy abierto a oportunidades frontend, backend y full stack, además de
-              proyectos de automatización e integración de inteligencia artificial.
+              Podés escribirme por correo o LinkedIn para conversar sobre desarrollo web,
+              automatización o evaluación de modelos de IA.
             </span>
           </div>
 

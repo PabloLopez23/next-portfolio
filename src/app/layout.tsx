@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
+import { profile } from "./data";
 import "./globals.css";
+
+const title = `${profile.name} | ${profile.title} | ${profile.subtitle}`;
+const description =
+  "Portfolio de Pablo López, Data Labeling Specialist en Outlier y Full Stack AI Engineer en Corrientes, Argentina. Experiencia en evaluación de IA, desarrollo web y automatización.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pablo-lopez-next-portfolio.vercel.app"),
-  title: "Pablo Lopez | Full Stack Developer",
-  description:
-    "Portfolio de Pablo Lopez, desarrollador Full Stack especializado en React, Next.js, Node.js, TypeScript, automatización e integración de inteligencia artificial.",
+  title,
+  description,
   keywords: [
-    "Pablo Lopez",
+    profile.name,
+    "Data Labeling Specialist",
+    "Full Stack AI Engineer",
+    "Evaluación de IA",
     "Full Stack Developer",
     "Frontend Developer",
     "Backend Developer",
@@ -18,13 +25,12 @@ export const metadata: Metadata = {
     "Automatización",
     "Inteligencia Artificial",
   ],
-  authors: [{ name: "Pablo Lopez" }],
+  authors: [{ name: profile.name }],
   openGraph: {
-    title: "Pablo Lopez | Full Stack Developer",
-    description:
-      "Desarrollo frontend, backend, automatización e integración de inteligencia artificial.",
+    title,
+    description,
     url: "https://pablo-lopez-next-portfolio.vercel.app",
-    siteName: "Portfolio de Pablo Lopez",
+    siteName: `Portfolio de ${profile.name}`,
     images: [{ url: "/mifoto.avif", width: 420, height: 420 }],
     locale: "es_AR",
     type: "website",

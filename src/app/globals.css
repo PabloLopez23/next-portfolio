@@ -405,6 +405,8 @@ a {
 }
 
 .experience-date {
+  padding: 12px;
+  text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -538,6 +540,7 @@ a {
 }
 
 .education-list {
+  align-content: start;
   display: grid;
   gap: 12px;
 }
@@ -562,7 +565,21 @@ a {
   font-size: 0.88rem;
 }
 
+.previous-experience {
+  margin-top: 20px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.previous-experience a,
+.profile-detail-link {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .focus-panel {
+  grid-column: 1 / -1;
   display: grid;
   align-content: start;
   gap: 18px;
